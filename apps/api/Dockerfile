@@ -1,4 +1,4 @@
-FROM python:3.12.11-slim-bookworm AS builder
+FROM python:3.14.8-slim-bookworm AS builder
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -15,7 +15,7 @@ COPY ml ./ml
 # Install the API closure once from the audited lock, independent of the source tree.
 RUN uv sync --locked --package quantops-api --no-dev --no-editable --python /usr/local/bin/python
 
-FROM python:3.12.11-slim-bookworm AS runtime
+FROM python:3.14.8-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
