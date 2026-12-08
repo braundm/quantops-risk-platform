@@ -1,0 +1,33 @@
+.tw-ad-launch, .tw-ad-panel { font: 400 14px/1.5 Arial, Helvetica, sans-serif; }
+.tw-ad-launch { position: fixed; z-index: 45; inset: auto max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) auto; display: inline-flex; gap: .55rem; align-items: center; padding: .8rem 1rem; border: 1px solid #2cd5c4; border-radius: 999px; background: #2cd5c4; color: #080c10; box-shadow: 0 8px 26px #00263e4d; font-weight: 750; cursor: pointer; }
+.tw-ad-launch svg { width: 22px; height: 22px; }
+.tw-ad-panel { position: fixed; inset: auto max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) auto; width: min(440px, calc(100vw - 36px)); height: min(640px, calc(100dvh - 36px)); max-width: none; max-height: none; margin: 0; padding: 0; border: 1px solid #ffffff30; border-radius: 18px; background: #10171d; color: #f7f8f6; box-shadow: 0 20px 70px #080c1080; overflow: hidden; }
+.tw-ad-panel[open] { display: flex; flex-direction: column; }
+.tw-ad-panel::backdrop { background: #080c104d; }
+.tw-ad-top { display: flex; gap: .7rem; align-items: start; justify-content: space-between; padding: 1rem; background: #080c10; }
+.tw-ad-top p { color: #2cd5c4; font-weight: 750; font-size: .7rem; letter-spacing: .12em; margin: 0; }
+.tw-ad-top h2 { overflow-wrap: anywhere; font-size: 1.15rem; line-height: 1.25; margin: .25rem 0 0; }
+.tw-ad-panel button { cursor: pointer; }
+.tw-ad-close { flex: 0 0 auto; align-self: start; width: 42px; height: 42px; border: 1px solid #ffffff30; border-radius: .6rem; color: #f7f8f6; background: transparent; font-size: 1.35rem; }
+.tw-ad-panel .tw-ad-scope { margin: 0; padding: .65rem 1rem; border-block: 1px solid #ffffff26; color: #a7b3bc; }
+.tw-ad-transcript { display: grid; align-content: start; gap: .8rem; overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; margin: 0; padding: 1rem; list-style: none; }
+.tw-ad-transcript p { margin: 0; }
+.tw-ad-exchange { display: grid; gap: .45rem; }
+.tw-ad-question, .tw-ad-reply { overflow-wrap: anywhere; border-radius: .75rem; padding: .7rem .8rem; }
+.tw-ad-transcript .tw-ad-question { margin-inline-start: 1.4rem; border: 1px solid #2cd5c450; background: #15342f; }
+.tw-ad-reply { margin-inline-end: 1.1rem; border: 1px solid #ffffff26; background: #1b2832; white-space: pre-line; }
+.tw-ad-reply small { display: inline-block; margin-top: .5rem; color: #c8d6dd; font-size: .78rem; }
+.tw-ad-example { margin-top: .6rem; padding: .35rem .55rem; border: 1px solid #2cd5c460; border-radius: .5rem; color: #9af4e9; background: transparent; text-align: left; }
+.tw-ad-form { display: grid; gap: .4rem; padding: .75rem 1rem; border-top: 1px solid #ffffff26; }
+.tw-ad-form div { display: flex; gap: .5rem; align-items: stretch; }
+.tw-ad-form textarea { min-width: 0; width: 100%; padding: .45rem .6rem; resize: none; border: 1px solid #ffffff45; border-radius: .6rem; background: #080c10; color: #f7f8f6; font: inherit; }
+.tw-ad-form button { padding: .5rem .7rem; border: 0; border-radius: .6rem; background: #2cd5c4; color: #080c10; font-weight: 750; }
+.tw-ad-form button:disabled { opacity: .58; cursor: not-allowed; }
+.tw-ad-form a { color: #9af4e9; justify-self: start; text-underline-offset: .15em; }
+.tw-ad-panel :focus-visible, .tw-ad-launch:focus-visible { outline: 2px solid #9af4e9; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .tw-ad-panel { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .tw-ad-top { padding-top: max(1rem, env(safe-area-inset-top)); }
+  .tw-ad-form { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .tw-ad-form textarea { font-size: 16px; }
+}

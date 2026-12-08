@@ -2,6 +2,18 @@
 
 Last updated: 2026-12-08
 
+## Floating portfolio assistant and local lab - 2026-12-08
+
+The assistant launcher appears after signing in. The selected XTB account
+uses local responses based on the analysis already calculated for that
+account; missing metrics are not inferred. A new account starts a new chat.
+The static preview has only a separately labeled synthetic lab sample.
+The Assistant Lab is available in the sidebar for a regular local profile,
+not the public demo. Users can edit examples and phrase checks, compare
+active and draft policies, and activate or roll back the local response
+policy. This is not fine-tuning, server authorization, or an OpenAI evaluation.
+The existing server-backed synthetic assistant remains under Evidence.
+
 ## Tangwesta branding and hosted preview - 2026-12-08
 
 The web UI uses Tangwesta's graphite, turquoise and off-white palette. Existing

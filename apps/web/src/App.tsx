@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 
 import { EmptyState, ErrorState, LoadingState } from "./components/Primitives";
 import { Shell } from "./components/Shell";
+import { AssistantDock } from "./components/AssistantDock";
+import { summarizeAssistantAccount } from "./lib/assistantAccount";
+import { localSession } from "./lib/localLogin";
+import { readStockUsers } from "./lib/stockUsers";
+import { readXtbAccounts, xtbKey } from "./lib/xtbAccounts";
 import {
   localDemoAdapter,
   parseDemoMode,
@@ -105,7 +110,7 @@ function NotFoundPage() {
   );
 }
 
-export function App() {
+function AppRoute() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   if (import.meta.env.VITE_TANGWESTA_STATIC_DEMO === "1") {
     if (["/investor", "/personal", "/treasury", "/forecast", "/instruments"].includes(path)) {
@@ -140,4 +145,25 @@ export function App() {
   })();
 
   return <Shell path={path}>{content}</Shell>;
+}
+
+function SessionAssistantDock() {
+  try {
+    const id = localSession();
+    if (!id) return null;
+    const profile = readStockUsers().users.find(user => user.id === id && user.credentials);
+    if (!profile) return null;
+    const preview = import.meta.env.VITE_TANGWESTA_STATIC_DEMO === "1";
+    const accounts = preview ? null : readXtbAccounts(localStorage.getItem(xtbKey(id)));
+    const selected = accounts?.accounts.find(account => account.id === accounts.selected);
+    return <AssistantDock profileId={id} account={selected ? summarizeAssistantAccount(selected, null, null) : undefined}
+      allowServer={!preview && !profile.demo_origin} />;
+  } catch {
+    return null;
+  }
+}
+
+export function App() {
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  return <><AppRoute />{path !== "/" && path !== "/stocks" && <SessionAssistantDock />}</>;
 }
