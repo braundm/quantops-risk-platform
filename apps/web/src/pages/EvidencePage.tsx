@@ -1,4 +1,5 @@
 import { Badge, PageHeading } from "../components/Primitives";
+import { RiskAssistant } from "../components/RiskAssistant";
 import type { DemoResult, EvidenceRecord } from "../data/demoAdapter";
 import { formatUtc } from "../lib/format";
 
@@ -22,6 +23,8 @@ export function EvidencePage({ result }: { readonly result: DemoResult }) {
         title="Verify every factual claim"
         description="Versioned demo evidence records connect displayed numbers to calculation methods and synthetic source data."
       />
+
+      <RiskAssistant portfolioId={bundle.portfolio.id} />
 
       <section className="brief-panel" aria-labelledby="brief-title">
         <div className="brief-header">

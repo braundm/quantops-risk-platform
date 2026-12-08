@@ -1,0 +1,17 @@
+.risk-assistant { padding: clamp(1rem, 3vw, 2rem); }
+.risk-assistant-form { display: grid; gap: .75rem; margin-top: 1.25rem; }
+.risk-assistant-form :is(textarea, input) {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+}
+.risk-assistant-form details label { display: block; margin: .5rem 0; }
+.risk-assistant-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.risk-assistant-history { padding-inline-start: 1.5rem; }
+.risk-assistant-history > li { padding: .75rem 0; overflow-wrap: anywhere; }
+.risk-assistant-history article { padding-inline-start: 1rem; border-inline-start: 2px solid currentColor; }

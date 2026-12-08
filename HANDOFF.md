@@ -1,6 +1,16 @@
 # QuantOps handoff
 
-Last updated: 2026-11-01
+Last updated: 2026-12-08
+
+## Optional OpenAI risk assistant - 2026-12-08
+
+Open the portfolio overview's assistant link or `/evidence` to ask about the
+synthetic demo portfolio. The existing risk-brief API validates claims and citations,
+and falls back locally without a key or when OpenAI cannot produce a valid answer.
+Imported brokerage reports are not part of this integration. See
+[setup and limits](docs/ai/openai-assistant.md) for server configuration.
+Verified the key-free browser flow and the authenticated OpenAI path with a mock
+transport; no live OpenAI credentials were used.
 ## C++ Monte Carlo portfolio simulation — 2026-11-01
 
 The owner requested implementation of the illustrated portfolio Monte Carlo module

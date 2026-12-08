@@ -28,7 +28,9 @@ services:
       QUANTOPS_DEMO_API_TOKEN: ${QUANTOPS_DEMO_API_TOKEN:-replace-with-a-local-random-token}
       QUANTOPS_DATABASE_URL: postgresql+asyncpg://quantops:${QUANTOPS_POSTGRES_PASSWORD:-quantops_local}@postgres:5432/quantops
       QUANTOPS_CORS_ORIGINS: http://localhost:5173
-      QUANTOPS_AI_PROVIDER: deterministic
+      QUANTOPS_AI_PROVIDER: ${QUANTOPS_AI_PROVIDER:-openai}
+      QUANTOPS_EXTERNAL_LLM_API_KEY: ${QUANTOPS_EXTERNAL_LLM_API_KEY:-}
+      QUANTOPS_OPENAI_MODEL: ${QUANTOPS_OPENAI_MODEL:-gpt-4.1-mini}
     ports:
       - "8000:8000"
     depends_on:

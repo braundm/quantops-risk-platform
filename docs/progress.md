@@ -1,6 +1,17 @@
 # QuantOps implementation progress
 
-Last updated: 2026-11-01
+Last updated: 2026-12-08
+
+## Optional OpenAI risk assistant - 2026-12-08
+
+Connected the existing bounded risk-brief workflow to an optional server-side
+OpenAI provider and an interactive Evidence page. The default-token demo cannot
+make paid requests. The server reports provider use and validates the output
+before returning it; timeouts and invalid output can fall back deterministically.
+
+Verification on Windows: 118 focused API/AI tests, 23 web unit tests, strict
+Python typing, web build, and the new desktop/mobile Playwright tests (2 passed).
+Live OpenAI billing, credentials, and output were not exercised.
 ## Native C++ Monte Carlo — 2026-11-01
 
 Implemented the owner-requested optional C++17 engine, native C ABI, CMake helper,

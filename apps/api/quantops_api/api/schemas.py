@@ -384,10 +384,12 @@ class RiskBriefResponse(ContractModel):
     source_evidence_ids: tuple[str, ...]
     created_at: datetime
     correlation_id: UUID
-    provider: Literal["deterministic-risk-brief-v1"]
-    execution_mode: Literal["deterministic-in-memory"] = "deterministic-in-memory"
+    provider: Literal["deterministic-risk-brief-v1", "openai-compatible-v1"]
+    execution_mode: Literal["deterministic-in-memory", "openai-grounded"] = (
+        "deterministic-in-memory"
+    )
     completion_state: Literal["completed"] = "completed"
-    external_provider_used: Literal[False] = False
+    external_provider_used: bool = False
     synthetic: Literal[True] = True
     brief: RiskBrief
     evidence: tuple[AiEvidenceReferenceResponse, ...]

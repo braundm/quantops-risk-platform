@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal, cast
+from typing import cast
 
 from quantops_domain import AuditEvent, Instrument, Portfolio, Position
 from quantops_risk import (
@@ -254,7 +254,9 @@ def risk_brief_response(value: RiskBriefApplicationRecord) -> RiskBriefResponse:
         source_evidence_ids=value.source_evidence_ids,
         created_at=value.created_at,
         correlation_id=value.correlation_id,
-        provider=cast(Literal["deterministic-risk-brief-v1"], value.provider),
+        provider=value.provider,
+        execution_mode="deterministic-in-memory" if value.deterministic else "openai-grounded",
+        external_provider_used=value.external_provider_used,
         brief=value.result.brief,
         evidence=tuple(
             AiEvidenceReferenceResponse(
