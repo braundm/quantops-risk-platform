@@ -84,10 +84,10 @@ export function Shell({ path, children }: ShellProps) {
         Skip to main content
       </a>
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="QuantOps home">
+        <a className="brand" href="/" aria-label="Tangwesta home">
           <Mark />
           <span>
-            Quant<span>Ops</span>
+            Tang<span>westa</span>
           </span>
         </a>
 
@@ -148,7 +148,7 @@ export function Shell({ path, children }: ShellProps) {
           {children}
         </main>
         <footer className="app-footer">
-          <span>{catalog ? "QuantOps public reference data · partial coverage" : treasury ? "QuantOps Treasury research · unverified inputs" : "QuantOps synthetic market-risk observability"}</span>
+          <span>{catalog ? "Tangwesta public reference data · partial coverage" : treasury ? "Tangwesta Treasury research · unverified inputs" : "Tangwesta synthetic market-risk observability"}</span>
           <span>All timestamps shown in UTC</span>
         </footer>
       </div>

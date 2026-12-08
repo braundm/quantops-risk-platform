@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("risk assistant answers and cites the synthetic portfolio without an OpenAI key", async ({ page }) => {
   await page.goto("/evidence");
-  const assistant = page.getByRole("region", { name: "QuantOps risk assistant" });
+  const assistant = page.getByRole("region", { name: "Tangwesta risk assistant" });
   await assistant.getByRole("button", { name: "Use an example" }).click();
   await assistant.getByRole("button", { name: "Ask assistant" }).click();
   const answer = assistant.getByRole("article", { name: "Assistant answer" });

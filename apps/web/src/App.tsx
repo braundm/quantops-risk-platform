@@ -99,7 +99,7 @@ function NotFoundPage() {
     <section className="resource-state">
       <span className="empty-mark" aria-hidden="true">404</span>
       <h1>View not found</h1>
-      <p>The requested QuantOps route is not part of this demo.</p>
+      <p>The requested Tangwesta route is not part of this demo.</p>
       <a className="button button-primary" href="/dashboard">Open dashboard</a>
     </section>
   );
@@ -107,6 +107,11 @@ function NotFoundPage() {
 
 export function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
+  if (import.meta.env.VITE_TANGWESTA_STATIC_DEMO === "1") {
+    if (["/investor", "/personal", "/treasury", "/forecast", "/instruments"].includes(path)) {
+      return <Shell path={path}><section className="resource-state"><h1>Unavailable in the static demo</h1><p>This feature needs the Tangwesta API. Do not upload private data to this preview.</p><a className="button button-primary" href="/dashboard">Open synthetic dashboard</a></section></Shell>;
+    }
+  }
   if (path === "/" || path === "/stocks") return <StocksPage />;
   if (path === "/investor") return <InvestorPage />;
   if (path === "/personal") return <RetailPage />;

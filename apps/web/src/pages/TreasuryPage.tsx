@@ -11,7 +11,7 @@ export function TreasuryPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const revision = useRef(0);
-  useEffect(() => { document.title = "QuantOps — Treasury and liquidity lab"; document.documentElement.lang = "en"; }, []);
+  useEffect(() => { document.title = "Tangwesta — Treasury and liquidity lab"; document.documentElement.lang = "en"; }, []);
 
   function change(next: TreasuryRequest) {
     revision.current += 1;

@@ -102,7 +102,7 @@ export function RetailPage() {
 
   useEffect(() => {
     document.documentElement.lang = "pl";
-    document.title = "QuantOps — Twój portfel i ryzyko";
+    document.title = "Tangwesta — Twój portfel i ryzyko";
   }, []);
 
   useEffect(() => {
@@ -316,7 +316,7 @@ export function RetailPage() {
     if (!result) return;
     const { data, input } = result;
     const text = [
-      "QuantOps — raport analizy portfela", `Model: ${data.model_version}`,
+      "Tangwesta — raport analizy portfela", `Model: ${data.model_version}`,
       `Obliczono: ${stamp(data.calculated_at)}`, `Źródło: ${data.source}`, `ID scenariusza: ${data.run_id ?? "pusty portfel"}`,
       `Wartość netto: ${money(data.net_value, data.base_currency)}`,
       `Gotówka: ${money(data.cash_value, data.base_currency)}`,
@@ -348,7 +348,7 @@ export function RetailPage() {
   return <div className="qo-app">
     <a className="skip-link" href="#main-content">Przejdź do treści</a>
     <aside className="qo-sidebar">
-      <a className="qo-brand" href="/">Q<span>QuantOps<small>PORTFEL · RYZYKO · WIEDZA</small></span></a>
+      <a className="qo-brand" href="/">T<span>Tangwesta<small>PORTFEL · RYZYKO · WIEDZA</small></span></a>
       <p className="qo-nav-label">TWÓJ PORTFEL</p>
       <nav aria-label="Główna nawigacja">
         <a href="#overview">◫ <span>Przegląd portfela</span></a>
@@ -536,7 +536,7 @@ export function RetailPage() {
           <section className="qo-panel" id="integrations"><p className="qo-eyebrow">TWOJE ŹRÓDŁA DANYCH</p><h2>Integracje i import</h2><div className="qo-integration-grid"><article><span className="qo-integration-icon">CSV</span><h3>Pliki i dane ręczne</h3><p>Aktywne · pozycje i historia cen z podglądem oraz walidacją.</p><a href="#positions">Importuj pozycje →</a></article><article><span className="qo-integration-icon">MT5</span><h3>MetaTrader 5</h3><p>Planowany adapter tylko do odczytu. Wymaga terminala i lokalnego komponentu pośredniczącego. Niepołączony.</p></article><article><span className="qo-integration-icon">B</span><h3>Bossa</h3><p>Niepołączona. Sposób dostępu i warunki użycia danych wymagają weryfikacji przed wdrożeniem.</p></article></div></section>
           <section className="qo-panel" id="assumptions"><p className="qo-eyebrow">PRZEJRZYSTOŚĆ OBLICZEŃ</p><h2>Założenia i ograniczenia</h2><p>Wycena: ilość × cena × kurs. Scenariusz: stałe pozycje, wspólny szok wszystkich akcji i ETF, osobny szok wybranej waluty. Model forward: F = S × (1 + stopa bazowa × dni/365) / (1 + stopa obca × dni/365). Wynik: podpisany nominał × (F − kurs po szoku), pomniejszony o koszty.</p><ul>{(data?.warnings ?? ["quotation_currency_only", "no_historical_returns", "terminal_forward_model", "no_broker_quote"]).map((warning) => <li key={warning}>{copy.warnings[warning] ?? warning}</li>)}</ul><p className="qo-note">Dostępne: portfel, CSV, ekspozycje, historia cen, scenariusze, model forward, budżet kosztów, budżet gotówki (koperty), laboratorium, quiz prognoz, ankieta. Integracje brokerskie, historia transakcji i przepływów oraz wspólna baza użytkowników pozostają kolejnymi etapami. Istniejące badawcze VaR i ES są dostępne w <a href="/dashboard">środowisku syntetycznym</a>.</p>{data ? <p className="qo-metadata">{data.model_version} · obliczono {stamp(data.calculated_at)} · ID scenariusza <code>{data.run_id ?? "pusty portfel"}</code></p> : null}</section>
         </>}
-      </main><footer className="qo-footer">QuantOps · Zrozumienie ryzyka przed decyzją.<span>Bez wykonywania transakcji · Daty w UTC</span></footer>
+      </main><footer className="qo-footer">Tangwesta · Zrozumienie ryzyka przed decyzją.<span>Bez wykonywania transakcji · Daty w UTC</span></footer>
     </div>
   </div>;
 }

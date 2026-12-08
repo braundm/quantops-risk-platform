@@ -1,4 +1,4 @@
-# QuantOps risk assistant
+# Tangwesta risk assistant
 
 The assistant lives on `/evidence` and is linked from the portfolio workspace.
 It answers independent English questions about the synthetic demo portfolio. It can
@@ -24,6 +24,11 @@ Set the API key and a **different, random** QuantOps access token of at least
 Compose API container with `docker compose up -d --force-recreate api`).
 Enter only the **QuantOps access token** in the assistant's access-token control.
 Never put the OpenAI key into the browser, a `VITE_*` variable, or Git.
+
+The optional `VITE_TANGWESTA_STATIC_DEMO=1` build is a frontend-only preview.
+It seeds a browser-local synthetic `admin / admin` profile, not a server
+identity, and disables imports and the live assistant. Do not configure this
+flag for a deployment intended to connect to the API.
 
 Without a key, with the public demo token, or with
 `QUANTOPS_AI_PROVIDER=deterministic`, the assistant remains usable with local

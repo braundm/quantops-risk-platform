@@ -44,9 +44,9 @@ export function RiskAssistant({ portfolioId }: { readonly portfolioId: string })
         body: JSON.stringify({ question: submitted }),
         signal: AbortSignal.timeout(25_000),
       });
-      if (response.status === 401) throw new Error("Enter the QuantOps access token and retry.");
+      if (response.status === 401) throw new Error("Enter the Tangwesta access token and retry.");
       if (response.status === 429) throw new Error("Too many requests. Wait a minute and retry.");
-      if (!response.ok) throw new Error("Could not generate a brief. Check that the QuantOps API is running.");
+      if (!response.ok) throw new Error("Could not generate a brief. Check that the Tangwesta API is running.");
       const result = await response.json() as BriefResponse;
       setHistory((previous) => [...previous.slice(-9), { question: submitted, result }]);
       setQuestion("");
@@ -60,7 +60,7 @@ export function RiskAssistant({ portfolioId }: { readonly portfolioId: string })
   return (
     <section className="brief-panel risk-assistant" aria-labelledby="risk-assistant-title">
       <p className="panel-kicker">Synthetic portfolio · Read only</p>
-      <h2 id="risk-assistant-title">QuantOps risk assistant</h2>
+      <h2 id="risk-assistant-title">Tangwesta risk assistant</h2>
       <p>Ask in English about risk, concentration, or data quality. Each question is evaluated independently. When OpenAI is enabled, your question and relevant synthetic evidence are sent to its API. Do not enter personal information or API keys.</p>
       {history.length > 0 && <ol className="risk-assistant-history" aria-label="Recent questions and answers">
         {history.map(({ question: asked, result }) => (
@@ -91,8 +91,8 @@ export function RiskAssistant({ portfolioId }: { readonly portfolioId: string })
         <label htmlFor="risk-assistant-question">Your question</label>
         <textarea id="risk-assistant-question" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={prompt} maxLength={1000} rows={2} disabled={busy} required />
         <details>
-          <summary>QuantOps access token (for a configured server)</summary>
-          <label htmlFor="risk-assistant-token">QuantOps access token, not your OpenAI key</label>
+          <summary>Tangwesta access token (for a configured server)</summary>
+          <label htmlFor="risk-assistant-token">Tangwesta access token, not your OpenAI key</label>
           <input id="risk-assistant-token" type="password" autoComplete="off" value={token} onChange={(event) => setToken(event.target.value)} disabled={busy} />
         </details>
         <div className="risk-assistant-actions">

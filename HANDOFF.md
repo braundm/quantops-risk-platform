@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-08
 
+## Tangwesta branding and hosted preview - 2026-12-08
+
+The web UI uses Tangwesta's graphite, turquoise and off-white palette. Existing
+API identifiers, browser storage keys, and repository names remain compatible.
+The static preview at `https://quantops.tangwesta.pl/` opens its synthetic
+portfolio with `admin / admin` through the usual login form. That fixture is
+browser-local and does not authorize any API request. Import and live OpenAI
+are not available in that build. The main domain was not switched.
+
 ## Optional OpenAI risk assistant - 2026-12-08
 
 Open the portfolio overview's assistant link or `/evidence` to ask about the

@@ -22,6 +22,7 @@ const pages: { view: WorkspaceView; icon: string; name: string; detail: string }
 ];
 
 export function StocksPage() {
+  const preview = import.meta.env.VITE_TANGWESTA_STATIC_DEMO === "1";
   const [initial] = useState(() => {
     try { seedLocalDemoAccounts(); } catch { /* Preserve the existing storage for recovery below. */ }
     try { return { data: readStockUsers(), raw: localStorage.getItem(STOCK_USERS_KEY), session: localSession(), error: "" }; }
@@ -41,7 +42,7 @@ export function StocksPage() {
   const surveyPending = user && !user.answers && (!user.survey_status || user.survey_status === "pending");
   const onboarding = Boolean(user && (surveyPending || !user.brokers?.length));
   const page = pages.find(item => item.view === view) ?? pages[0]!;
-  useEffect(() => { document.documentElement.lang = "pl"; document.title = "QuantOps — Centrum portfela"; }, []);
+  useEffect(() => { document.documentElement.lang = "pl"; document.title = "Tangwesta — Centrum portfela"; }, []);
   useEffect(() => {
     const changed = (event: StorageEvent) => { if (event.key === STOCK_USERS_KEY) { setBlocked(true); setError("Profil zmienił się w innej karcie. Odśwież stronę, aby wczytać aktualne dane."); } };
     window.addEventListener("storage", changed); return () => window.removeEventListener("storage", changed);
@@ -88,8 +89,9 @@ export function StocksPage() {
     const link = document.createElement("a"); link.href = url; link.download = "QuantOps-profil.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   if (!user) return <div className="iv-app sq-app qo-auth"><a className="iv-skip" href="#login-main">Przejdź do treści</a><main id="login-main">{blocked ? <section className="iv-panel"><h1>Sprawdź lokalny zapis</h1><p role="alert">{error}</p><button className="iv-button" onClick={downloadProfile}>Pobierz zapis</button><button className="iv-button" onClick={() => window.location.reload()}>Wczytaj ponownie</button></section> : <LocalLogin users={registry.users} onRegister={register} onLogin={login} />}</main></div>;
+  if (preview) return <div className="iv-app sq-app qo-workspace tw-workspace"><aside className="iv-sidebar"><a className="iv-brand" href="/"><b>T</b><span>Tangwesta<small>CENTRUM TWOJEGO PORTFELA</small></span></a><nav aria-label="Dane demonstracyjne"><a href="/dashboard">Pulpit ryzyka</a><a href="/market">Dane rynkowe</a><a href="/methodology">Metodologia</a></nav></aside><div className="iv-content"><header className="iv-topbar"><span>Konto testowe · @admin</span><button className="iv-button" onClick={logout}>Wyloguj</button></header><main><p className="iv-eyebrow">PRZYKŁADOWY PORTFEL</p><h1>Przegląd portfela</h1><p>Zobacz przykładową wycenę portfela, analizę ryzyka i scenariusze na danych syntetycznych.</p><p><a className="iv-button iv-primary" href="/dashboard">Otwórz pulpit ryzyka</a></p><p role="note">Import raportów, obliczenia serwerowe i asystent OpenAI wymagają podłączenia API.</p></main></div></div>;
   return <div className="iv-app sq-app qo-workspace"><a className="iv-skip" href="#stocks-main">Przejdź do treści</a>
-    <aside className="iv-sidebar"><a className="iv-brand" href="/"><b>Q</b><span>QuantOps<small>CENTRUM TWOJEGO PORTFELA</small></span></a><p className="iv-nav-label">TWOJA PRZESTRZEŃ</p><nav aria-label="Centrum portfela">{pages.map(item => <button key={item.view} disabled={busy || surveyBusy || onboarding || blocked} aria-current={!onboarding && view === item.view ? "page" : undefined} onClick={() => navigate(item.view)}><span aria-hidden="true">{item.icon}</span>{item.name}</button>)}</nav><div className="iv-sidebar-foot"><a href="/instruments">Katalog instrumentów ↗</a><a href="/treasury">Treasury i płynność ↗</a><p>Raporty XTB · ceny referencyjne<br />Bez połączenia z rachunkiem brokera</p></div><div className="qo-sidebar-user"><span className="qo-avatar">{user.name.slice(0, 1).toUpperCase()}</span><span>{user.name}<small>@{user.credentials?.login}</small></span><button aria-label="Ustawienia konta" title="Ustawienia konta" disabled={busy || surveyBusy || onboarding} onClick={() => navigate("settings")}>⚙</button></div></aside>
+    <aside className="iv-sidebar"><a className="iv-brand" href="/"><b>T</b><span>Tangwesta<small>CENTRUM TWOJEGO PORTFELA</small></span></a><p className="iv-nav-label">TWOJA PRZESTRZEŃ</p><nav aria-label="Centrum portfela">{pages.map(item => <button key={item.view} disabled={busy || surveyBusy || onboarding || blocked} aria-current={!onboarding && view === item.view ? "page" : undefined} onClick={() => navigate(item.view)}><span aria-hidden="true">{item.icon}</span>{item.name}</button>)}</nav><div className="iv-sidebar-foot"><a href="/instruments">Katalog instrumentów ↗</a><a href="/treasury">Treasury i płynność ↗</a><p>Raporty XTB · ceny referencyjne<br />Bez połączenia z rachunkiem brokera</p></div><div className="qo-sidebar-user"><span className="qo-avatar">{user.name.slice(0, 1).toUpperCase()}</span><span>{user.name}<small>@{user.credentials?.login}</small></span><button aria-label="Ustawienia konta" title="Ustawienia konta" disabled={busy || surveyBusy || onboarding} onClick={() => navigate("settings")}>⚙</button></div></aside>
     <div className="iv-content"><header className="iv-topbar"><span>Moja przestrzeń <b>/</b> {onboarding ? "Pierwsze kroki" : page.name}</span><div className="qo-top-actions"><span className="qo-local-badge">● Zapis lokalny</span><button className="iv-button" disabled={busy || surveyBusy} onClick={logout}>Wyloguj się</button></div></header><main id="stocks-main" tabIndex={-1}>
       {error ? <p className="iv-alert iv-error" role="alert">{error}{blocked ? <button className="iv-button" onClick={() => window.location.reload()}>Odśwież stronę</button> : null}</p> : null}
       {user.demo_origin ? <p className="qo-demo-notice" role="note"><b>Konto testowe · SYNTHETIC</b>{user.demo_origin === "empty" ? "Pusty portfel do własnych prób importu." : "Dane z quantum_ops_portfolio_test.xlsx. To syntetyczny zestaw testowy, a nie rzeczywisty wyciąg XTB; ceny wymagają osobnego odświeżenia."}</p> : null}
@@ -101,6 +103,6 @@ export function StocksPage() {
         {view === "overview" && <p><a className="iv-button" href="/evidence#risk-assistant-title">Asystent ryzyka · demo</a></p>}
         <XtbWorkspace key={user.id} userId={user.id} onBusy={setBusy} view={view} onNavigate={navigate} brokers={user.brokers ?? []} />
       </>}
-    </main><footer className="iv-footer">QuantOps · Badanie ryzyka portfela.<span>Stan z raportów · datowane ceny · jawne braki danych</span></footer></div>
+    </main><footer className="iv-footer">Tangwesta · Badanie ryzyka portfela.<span>Stan z raportów · datowane ceny · jawne braki danych</span></footer></div>
   </div>;
 }

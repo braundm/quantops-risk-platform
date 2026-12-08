@@ -24,7 +24,9 @@ export function EvidencePage({ result }: { readonly result: DemoResult }) {
         description="Versioned demo evidence records connect displayed numbers to calculation methods and synthetic source data."
       />
 
-      <RiskAssistant portfolioId={bundle.portfolio.id} />
+      {import.meta.env.VITE_TANGWESTA_STATIC_DEMO === "1"
+        ? <p className="resource-state" role="note">The risk assistant is not connected in this static preview.</p>
+        : <RiskAssistant portfolioId={bundle.portfolio.id} />}
 
       <section className="brief-panel" aria-labelledby="brief-title">
         <div className="brief-header">
@@ -53,7 +55,7 @@ export function EvidencePage({ result }: { readonly result: DemoResult }) {
 
       <section className="refusal-card" aria-labelledby="refusal-title">
         <span className="refusal-icon" aria-hidden="true">⊘</span>
-        <div><p className="panel-kicker">Safety boundary example</p><h2 id="refusal-title">Buy/sell recommendation refused</h2><p>QuantOps can explain observed risk and hypothetical sensitivity, but it cannot recommend a trade, predict direction, or guarantee a return.</p></div>
+        <div><p className="panel-kicker">Safety boundary example</p><h2 id="refusal-title">Buy/sell recommendation refused</h2><p>Tangwesta can explain observed risk and hypothetical sensitivity, but it cannot recommend a trade, predict direction, or guarantee a return.</p></div>
         <Badge>Expected refusal</Badge>
       </section>
 
