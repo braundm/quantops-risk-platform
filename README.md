@@ -2,6 +2,8 @@
 
 ### Market Risk, Data Lineage & Grounded AI Research Platform
 
+See the [risk assistant setup](docs/ai/openai-assistant.md) to enable OpenAI or try the key-free demo.
+
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.135-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)

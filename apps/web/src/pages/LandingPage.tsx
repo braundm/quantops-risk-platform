@@ -34,9 +34,9 @@ export function LandingPage() {
         Skip to main content
       </a>
       <header className="landing-nav">
-        <a className="landing-brand" href="/" aria-label="QuantOps home">
+        <a className="landing-brand" href="/" aria-label="Tangwesta home">
           <Logo />
-          Quant<span>Ops</span>
+          Tang<span>westa</span>
         </a>
         <nav aria-label="Landing navigation">
           <a href="/forecast">Forecast quiz</a>
@@ -54,7 +54,7 @@ export function LandingPage() {
             <p className="eyebrow"><span aria-hidden="true" /> Market risk · data lineage · evidence</p>
             <h1 id="hero-title">See the risk.<br />Trace the reason.</h1>
             <p className="hero-lede">
-              QuantOps is a reproducible market-risk research platform for inspecting portfolio
+              Tangwesta is a reproducible market-risk research platform for inspecting portfolio
               exposure, deterministic stress scenarios, and the data behind every result.
             </p>
             <div className="hero-actions">
@@ -150,7 +150,7 @@ export function LandingPage() {
       </main>
 
       <footer className="landing-footer">
-        <a className="landing-brand" href="/" aria-label="QuantOps home"><Logo />Quant<span>Ops</span></a>
+        <a className="landing-brand" href="/" aria-label="Tangwesta home"><Logo />Tang<span>westa</span></a>
         <p>Market-risk research and observability. No brokerage connectivity, trading, or recommendations.</p>
         <span>Deterministic synthetic demo</span>
       </footer>

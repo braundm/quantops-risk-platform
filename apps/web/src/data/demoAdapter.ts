@@ -133,7 +133,7 @@ export interface DemoResult {
 const positions: readonly Position[] = [
   {
     symbol: "QTECH",
-    name: "QuantOps Synthetic Technology Index",
+    name: "Tangwesta Synthetic Technology Index",
     assetClass: "Equity index",
     quantity: 6_100,
     lastPrice: 95.457199,
@@ -144,7 +144,7 @@ const positions: readonly Position[] = [
   },
   {
     symbol: "QGOLD",
-    name: "QuantOps Synthetic Gold Exposure",
+    name: "Tangwesta Synthetic Gold Exposure",
     assetClass: "Commodity",
     quantity: 2_300,
     lastPrice: 164.829931,
@@ -155,7 +155,7 @@ const positions: readonly Position[] = [
   },
   {
     symbol: "QWTI",
-    name: "QuantOps Synthetic Crude-Oil Exposure",
+    name: "Tangwesta Synthetic Crude-Oil Exposure",
     assetClass: "Commodity",
     quantity: 5_200,
     lastPrice: 42.983067,
@@ -166,7 +166,7 @@ const positions: readonly Position[] = [
   },
   {
     symbol: "QCASH",
-    name: "QuantOps Synthetic Cash Reference",
+    name: "Tangwesta Synthetic Cash Reference",
     assetClass: "Cash",
     quantity: 3_100,
     lastPrice: 102.677015,

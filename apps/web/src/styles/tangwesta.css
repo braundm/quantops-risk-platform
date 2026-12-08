@@ -1,0 +1,30 @@
+:root {
+  --tw-paper: #f7f8f6;
+  --tw-ink: #00263e;
+  --tw-accent: #2cd5c4;
+  --tw-bg: #080c10;
+  --tw-panel: #10171d;
+  --tw-muted: #a7b3bc;
+  --tw-border: #ffffff26;
+  --bg: var(--tw-bg);
+  --surface: var(--tw-panel);
+  --surface-raised: #152029;
+  --surface-soft: #1b2832;
+  --accent: var(--tw-accent);
+  --accent-soft: #113632;
+  --line: #ffffff30;
+  --line-soft: var(--tw-border);
+  --text: var(--tw-paper);
+  --muted: var(--tw-muted);
+  color: var(--text);
+  background: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.app-shell .sidebar, .app-shell .topbar, .landing-nav { background: var(--tw-bg); }
+.app-shell .demo-identity, .app-shell .sidebar-notice { background: var(--tw-panel); border-color: var(--tw-border); }
+#root .iv-app, #root .qo-app { --iv-ink: var(--tw-ink); --qo-ink: var(--tw-ink); background: var(--tw-paper); }
+#root .iv-sidebar, #root .qo-sidebar, #root .qo-auth-story { background: var(--tw-bg); }
+#root .iv-brand > b, #root .qo-wordmark, #root .qo-auth-story .qo-kicker { color: var(--tw-accent); }
+#root .iv-button.iv-primary, #root .qo-button.qo-primary { color: var(--tw-bg); background: var(--tw-accent); border-color: var(--tw-accent); }
+.tw-workspace .iv-sidebar nav { margin-top: 2rem; }
+.tw-workspace main h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.05em; }

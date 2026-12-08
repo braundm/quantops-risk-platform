@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { money } from "../data/investorApi";
 import { fileBase64, xtbRequest, type ImportedQuote, type XtbAnalysis, type XtbMerge, type XtbPreview, type XtbValuation } from "../data/xtbApi";
 import type { StockQuote } from "../data/stocksApi";
 import { downloadXtbBackup, emptyXtbAccounts, readXtbAccounts, xtbKey, type XtbAccount, type XtbAccounts } from "../lib/xtbAccounts";
 import "../styles/xtb.css";
 import { PortfolioRisk } from "./PortfolioRisk";
+import type { RiskResult } from "../data/portfolioRiskApi";
+import type { AssistantAccountSummary } from "../lib/assistantDock";
+import { summarizeAssistantAccount } from "../lib/assistantAccount";
 
 const holdingStatus: Record<string, string> = { unknown: "Stan portfela nieznany", incomplete: "Historia niepełna", snapshot: "Stan z raportu otwartych pozycji", reconstructed: "Stan odtworzony z zakupów i sprzedaży" };
 const valueStatus: Record<string, string> = { unpriced: "Czeka na cenę", priced: "Cena zweryfikowana", corporate_action_review: "Split: sprawdź liczbę i koszt", derivative_or_unclassified: "Wycena wymaga osobnego modelu", incomplete_history: "Brak pełnej historii" };
 
 export type WorkspaceView = "overview" | "holdings" | "risk" | "accounts" | "import" | "history" | "settings";
 
-export function XtbWorkspace({ userId, onBusy, view, onNavigate, brokers }: { userId: string; onBusy: (busy: boolean) => void; view: WorkspaceView; onNavigate: (view: WorkspaceView) => void; brokers: ("xtb" | "bossa")[] }) {
+export function XtbWorkspace({ userId, onBusy, view, onNavigate, brokers, onAssistantAccount }: { userId: string; onBusy: (busy: boolean) => void; view: WorkspaceView; onNavigate: (view: WorkspaceView) => void; brokers: ("xtb" | "bossa")[]; onAssistantAccount?: (summary: AssistantAccountSummary | undefined) => void }) {
   const key = xtbKey(userId);
   const [initial] = useState(() => {
     try { const raw = localStorage.getItem(key); return { raw, registry: readXtbAccounts(raw), error: "" }; }
@@ -41,6 +44,15 @@ export function XtbWorkspace({ userId, onBusy, view, onNavigate, brokers }: { us
   const [completeLedger, setCompleteLedger] = useState(false);
   const [automatic, setAutomatic] = useState(false);
   const account = registry.accounts.find(item => item.id === registry.selected) ?? null;
+  const [analysisAccount, setAnalysisAccount] = useState<XtbAccount | null>(null);
+  const [assistantRisk, setAssistantRisk] = useState<{ account: XtbAccount; result: RiskResult } | null>(null);
+  const receiveAssistantRisk = useCallback((owner: XtbAccount, result: RiskResult | null) => {
+    setAssistantRisk(previous => result ? { account: owner, result } : previous?.account === owner ? null : previous);
+  }, []);
+  useEffect(() => {
+    onAssistantAccount?.(account && !blocked ? summarizeAssistantAccount(account,
+      analysisAccount === account ? analysis : null, assistantRisk?.account === account ? assistantRisk.result : null) : undefined);
+  }, [account, analysisAccount, analysis, assistantRisk, blocked, onAssistantAccount]);
   useEffect(() => { onBusy(busy || loading); return () => onBusy(false); }, [busy, loading, onBusy]);
   useEffect(() => { alive.current = true; return () => { alive.current = false; controller.current?.abort(); }; }, []);
   useEffect(() => {
@@ -55,7 +67,7 @@ export function XtbWorkspace({ userId, onBusy, view, onNavigate, brokers }: { us
     void Promise.all([
       xtbRequest<XtbAnalysis>("analyze", account.book, pending.signal),
       xtbRequest<XtbValuation>("value", { book: account.book, marks: account.marks }, pending.signal),
-    ]).then(([next, values]) => { if (!pending.signal.aborted) { setAnalysis(next); setValuation(values); } })
+    ]).then(([next, values]) => { if (!pending.signal.aborted) { setAnalysisAccount(account); setAnalysis(next); setValuation(values); } })
       .catch((reason: unknown) => { if (!pending.signal.aborted) setError(reason instanceof Error ? reason.message : "Nie można sprawdzić konta."); })
       .finally(() => { if (!pending.signal.aborted) setLoading(false); });
     return () => pending.abort();
@@ -152,7 +164,7 @@ export function XtbWorkspace({ userId, onBusy, view, onNavigate, brokers }: { us
         {view === "accounts" ? <form onSubmit={addAccount}><fieldset disabled={busy || loading}><legend>Dodaj konto</legend><div className="iv-form-grid"><label>Nazwa konta<input required maxLength={64} value={label} placeholder="np. Główne USD, IKE" onChange={event => setLabel(event.target.value)} /></label><label>Numer konta XTB<input required inputMode="numeric" pattern="[0-9]{1,20}" maxLength={20} value={number} onChange={event => setNumber(event.target.value)} /></label><label>Waluta konta<select value={currency} onChange={event => setCurrency(event.target.value)}>{["USD", "PLN", "EUR", "GBP", "CHF"].map(value => <option key={value}>{value}</option>)}</select></label></div><button className="iv-button iv-primary">Dodaj konto XTB</button></fieldset></form> : !registry.accounts.length ? <button className="iv-button iv-primary" onClick={() => onNavigate("accounts")}>Dodaj rachunek XTB →</button> : null}
       </section>
       {account ? <>
-        <div hidden={view !== "risk"}><PortfolioRisk key={account.id} account={account} /></div>
+        <div hidden={view !== "risk"}><PortfolioRisk key={account.id} account={account} onAssistantRisk={receiveAssistantRisk} /></div>
         {view === "import" ? <section className="iv-panel" id="import"><p className="iv-eyebrow">{account.label} · {account.book.currency}</p><h2>Wczytaj raport XTB</h2><p>Wybierz CSV, XLSX lub ZIP z raportem albo wklej CSV. Najpierw pokażemy podgląd; zapis nastąpi dopiero po zatwierdzeniu.</p>
           <fieldset disabled={busy || loading}><legend>Źródło raportu</legend><div className="iv-form-grid"><label>Plik raportu<input type="file" accept=".csv,.xlsx,.zip" onChange={event => { setFile(event.target.files?.[0] ?? null); setPasted(""); invalidate(); }} /></label><label>Stan raportu — data i godzina UTC<input type="datetime-local" required value={observed} onChange={event => { setObserved(event.target.value); invalidate(); }} /></label></div><label className="iv-label">Lub wklej treść CSV<textarea rows={5} maxLength={8000000} value={pasted} placeholder="Instrument,Category,Ticker,Type,Volume,Open Price,Open Time (UTC),Position ID" onChange={event => { setPasted(event.target.value); setFile(null); invalidate(); }} /></label><button className="iv-button iv-primary" disabled={!file && !pasted.trim()} onClick={() => void previewReport()}>Pokaż podgląd raportu</button></fieldset>
           <p className="iv-note">Stan raportu nie jest dzisiejszym stanem konta, jeśli plik jest starszy. Daty „Date to (UTC)” z raportu mają pierwszeństwo przed późniejszą datą formularza. Plik jest przetwarzany przez API tej aplikacji, bez przesyłania do brokera lub dostawcy cen.</p>

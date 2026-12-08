@@ -1,0 +1,22 @@
+.tw-lab { max-width: 100%; }
+.tw-lab-header, .tw-lab-case-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.tw-lab-header h2, .tw-lab h3, .tw-lab h4 { margin: 0 0 .45rem; }
+.tw-lab-tag { border: 1px solid var(--iv-line); border-radius: 100px; padding: .2rem .7rem; font-size: .73rem; font-weight: 700; }
+.tw-lab-help, .tw-lab-case-result { border-block-start: 1px solid var(--iv-line); padding: .75rem 0; }
+.tw-lab summary { cursor: pointer; font-weight: 700; }
+.tw-lab summary small { margin-inline-start: .4rem; font-weight: 400; }
+.tw-lab-policies, .tw-lab-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.tw-lab-card, .tw-lab-result { background: #fff; border: 1px solid var(--iv-line); border-radius: 10px; padding: 1rem; overflow-wrap: anywhere; min-width: 0; }
+.tw-lab-results, .tw-lab-cases { margin-block: 1rem; }
+.tw-lab-card label { display: grid; gap: .27rem; margin-block-end: .6rem; min-width: 0; }
+.tw-lab-card .tw-lab-check { display: flex; align-items: center; }
+.tw-lab-card small { display: block; margin-top: .5rem; }
+.tw-lab label :is(input:not([type="checkbox"]), select, textarea) { box-sizing: border-box; width: 100%; min-width: 0; padding: .48rem; background: #fff; color: var(--iv-ink); border: 1px solid #718481; border-radius: 6px; font: inherit; }
+.tw-lab textarea { resize: vertical; }
+.tw-lab-reference { grid-column: 1 / -1; }
+.tw-lab-case-toolbar label { flex: 1 1 15rem; }
+.tw-lab-result h4 small { display: block; }
+.tw-lab-result ul { margin-block-end: 0; padding-inline-start: 1.15rem; }
+@media (max-width: 640px) {
+  .tw-lab-policies, .tw-lab-controls { grid-template-columns: minmax(0, 1fr); }
+}

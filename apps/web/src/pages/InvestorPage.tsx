@@ -72,7 +72,7 @@ export function InvestorPage() {
   const [deleteConfirm, setDeleteConfirm] = useState(false);
 
   useEffect(() => {
-    document.documentElement.lang = "pl"; document.title = "QuantOps — portfel, wynik i ryzyko";
+    document.documentElement.lang = "pl"; document.title = "Tangwesta — portfel, wynik i ryzyko";
     const change = () => { setTab(currentTab()); window.scrollTo({ top: 0 }); };
     window.addEventListener("hashchange", change);
     if (!initialized.current) {
@@ -166,7 +166,7 @@ export function InvestorPage() {
 
   return <div className="iv-app">
     <a className="iv-skip" href="#investor-main">Przejdź do treści</a>
-    <aside className="iv-sidebar"><a href="/" className="iv-brand"><b>Q</b><span>QuantOps<small>TWÓJ PORTFEL. TWOJA PERSPEKTYWA.</small></span></a><p className="iv-nav-label">PRZESTRZEŃ INWESTORA</p><nav aria-label="Centrum portfela">{tabs.map(([key, icon, label]) => <a key={key} href={`#${key}`} aria-current={tab === key ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</a>)}</nav><div className="iv-sidebar-foot"><span className="iv-status-dot" /> Zapis na tym urządzeniu<p>Twoje transakcje zostają w tej przeglądarce. Obliczenia wykonuje lokalne API.</p><a href="/personal">Zaawansowana analiza FX →</a><a href="/research">Środowisko badawcze →</a></div></aside>
+    <aside className="iv-sidebar"><a href="/" className="iv-brand"><b>T</b><span>Tangwesta<small>TWÓJ PORTFEL. TWOJA PERSPEKTYWA.</small></span></a><p className="iv-nav-label">PRZESTRZEŃ INWESTORA</p><nav aria-label="Centrum portfela">{tabs.map(([key, icon, label]) => <a key={key} href={`#${key}`} aria-current={tab === key ? "page" : undefined}><span aria-hidden="true">{icon}</span>{label}</a>)}</nav><div className="iv-sidebar-foot"><span className="iv-status-dot" /> Zapis na tym urządzeniu<p>Twoje transakcje zostają w tej przeglądarce. Obliczenia wykonuje lokalne API.</p><a href="/personal">Zaawansowana analiza FX →</a><a href="/research">Środowisko badawcze →</a></div></aside>
     <div className="iv-content"><header className="iv-topbar"><span>Moja przestrzeń <b>/</b> {tabs.find(([key]) => key === tab)?.[2]}</span><span>{busy ? "Obliczanie…" : saved ? `Zapis lokalny · ${saved}` : "Brak zapisu"}</span></header>
       <main id="investor-main" tabIndex={-1}>
         <div className="iv-page-title"><div><p className="iv-eyebrow">MNIEJ ZGADYWANIA. WIĘCEJ ZROZUMIENIA.</p><h1>{titles[tab][0]}</h1><p>{titles[tab][1]}</p></div><button disabled={!book || !output || busy} className="iv-button" onClick={() => downloadInvestor("QuantOps-raport.json", JSON.stringify({ workspace: book, analysis: output, exported_at: new Date().toISOString() }, null, 2))}>↓ Raport z danymi</button></div>
@@ -243,7 +243,7 @@ export function InvestorPage() {
           <Panel title="Zarządzanie danymi"><div className="iv-actions"><button className="iv-button" disabled={busy} onClick={() => void demo()}>Przywróć portfel demonstracyjny</button><button className="iv-button iv-danger" disabled={busy} onClick={() => setDeleteConfirm(true)}>Usuń dane centrum portfela</button></div>{deleteConfirm ? <div className="iv-preview"><p>Usuniesz lokalne transakcje, scenariusze, budżet i limit tego centrum. Eksportowana kopia pozostanie na Twoim dysku. Osobny dawny warsztat /personal ma własny zapis.</p><button className="iv-button iv-danger" disabled={busy} onClick={() => void removeData()}>Potwierdzam usunięcie</button><button className="iv-text" onClick={() => setDeleteConfirm(false)}>Anuluj</button></div> : null}</Panel>
         </> : null}
         {result?.warnings.filter((w) => warningCopy[w]).length ? <aside className="iv-model-notes" aria-label="Uwagi do danych">{result.warnings.filter((w) => warningCopy[w]).map((w) => <p key={w}>ⓘ {warningCopy[w]}</p>)}</aside> : null}
-      </main><footer className="iv-footer">QuantOps · Analiza ryzyka przed decyzją.<span>Bez zleceń i rekomendacji kupna/sprzedaży.</span></footer>
+      </main><footer className="iv-footer">Tangwesta · Analiza ryzyka przed decyzją.<span>Bez zleceń i rekomendacji kupna/sprzedaży.</span></footer>
     </div>
   </div>;
 }

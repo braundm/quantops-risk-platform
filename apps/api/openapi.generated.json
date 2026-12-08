@@ -7743,13 +7743,15 @@
             "type": "array"
           },
           "execution_mode": {
-            "const": "deterministic-in-memory",
             "default": "deterministic-in-memory",
+            "enum": [
+              "deterministic-in-memory",
+              "openai-grounded"
+            ],
             "title": "Execution Mode",
             "type": "string"
           },
           "external_provider_used": {
-            "const": false,
             "default": false,
             "title": "External Provider Used",
             "type": "boolean"
@@ -7765,7 +7767,10 @@
             "type": "string"
           },
           "provider": {
-            "const": "deterministic-risk-brief-v1",
+            "enum": [
+              "deterministic-risk-brief-v1",
+              "openai-compatible-v1"
+            ],
             "title": "Provider",
             "type": "string"
           },

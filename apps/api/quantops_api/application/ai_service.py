@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 from threading import RLock
+from typing import Literal
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from quantops_ai.demo import DEMO_DOCUMENTS
@@ -23,7 +24,7 @@ from quantops_ai.models import (
     EvidenceItem,
     EvidenceKind,
 )
-from quantops_ai.providers import DeterministicRiskBriefProvider
+from quantops_ai.providers import DeterministicRiskBriefProvider, RiskBriefProvider
 from quantops_ai.retrieval import ApprovedDocumentChunk, KeywordRetriever
 from quantops_ai.tools import (
     ReadOnlyToolBroker,
@@ -36,6 +37,7 @@ from quantops_ai.workflow import AnalysisResult, GroundedRiskAnalyst
 
 from quantops_api.application.demo_service import (
     DEMO_AS_OF,
+    DEMO_PORTFOLIO_ID,
     DemoQuantOpsService,
     IdempotentResult,
     RiskSnapshotRecord,
@@ -43,6 +45,7 @@ from quantops_api.application.demo_service import (
 from quantops_api.application.errors import ConflictError, NotFoundError
 
 _AI_NAMESPACE = uuid5(NAMESPACE_URL, "https://quantops.dev/deterministic-grounded-ai/v1")
+RiskBriefProviderName = Literal["deterministic-risk-brief-v1", "openai-compatible-v1"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,9 +56,10 @@ class RiskBriefApplicationRecord:
     source_evidence_ids: tuple[str, ...]
     created_at: datetime
     correlation_id: UUID
-    provider: str
+    provider: RiskBriefProviderName
     result: AnalysisResult
     evidence: tuple[EvidenceItem, ...]
+    external_provider_used: bool = False
     deterministic: bool = True
     synthetic: bool = True
 
@@ -288,8 +292,11 @@ def _retriever_for(portfolio_id: UUID) -> KeywordRetriever:
 class DeterministicAiApplicationService:
     """Process-local AI state with synchronous, idempotent completed results."""
 
-    def __init__(self, risk_service: DemoQuantOpsService) -> None:
+    def __init__(
+        self, risk_service: DemoQuantOpsService, *, provider: RiskBriefProvider | None = None
+    ) -> None:
         self._risk_service = risk_service
+        self._provider = provider or DeterministicRiskBriefProvider()
         self._lock = RLock()
         self._sequence = 0
         self._briefs: dict[UUID, RiskBriefApplicationRecord] = {}
@@ -349,7 +356,9 @@ class DeterministicAiApplicationService:
             )
             broker = ReadOnlyToolBroker(executor)
             analyst = GroundedRiskAnalyst(
-                DeterministicRiskBriefProvider(),
+                self._provider
+                if portfolio_id == DEMO_PORTFOLIO_ID
+                else DeterministicRiskBriefProvider(),
                 lambda: broker,
                 retriever,
             )
@@ -374,6 +383,11 @@ class DeterministicAiApplicationService:
                     ).evidence
                 )
             cited = set(result.trace.evidence_ids)
+            external_used = any(
+                attempt.startswith("openai-compatible-v1:")
+                for attempt in result.trace.provider_attempts
+            )
+            external_answer = external_used and not result.trace.fallback_used
             record = RiskBriefApplicationRecord(
                 id=record_id,
                 portfolio_id=portfolio_id,
@@ -381,9 +395,13 @@ class DeterministicAiApplicationService:
                 source_evidence_ids=tuple(item.evidence_id for item in snapshots),
                 created_at=self._next_time(),
                 correlation_id=correlation_id,
-                provider=DeterministicRiskBriefProvider.name,
+                provider=(
+                    "openai-compatible-v1" if external_answer else "deterministic-risk-brief-v1"
+                ),
                 result=result,
                 evidence=tuple(evidence[key] for key in sorted(cited) if key in evidence),
+                external_provider_used=external_used,
+                deterministic=not external_answer,
             )
             self._briefs[record.id] = record
             self._idempotency[identity] = (fingerprint, record.id)

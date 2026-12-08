@@ -23,6 +23,7 @@ from quantops_api.api.treasury import router as treasury_router
 from quantops_api.api.xtb import router as xtb_router
 from quantops_api.application.ai_service import DeterministicAiApplicationService
 from quantops_api.application.demo_service import DemoQuantOpsService
+from quantops_api.infrastructure.openai import build_risk_provider
 from quantops_api.settings import Settings, get_settings
 
 
@@ -79,7 +80,9 @@ def create_app(
     runtime_service = service or DemoQuantOpsService()
     application.state.settings = runtime_settings
     application.state.quantops_service = runtime_service
-    application.state.quantops_ai_service = DeterministicAiApplicationService(runtime_service)
+    application.state.quantops_ai_service = DeterministicAiApplicationService(
+        runtime_service, provider=build_risk_provider(runtime_settings)
+    )
     application.state.expensive_rate_limiter = FixedWindowRateLimiter(
         capacity=runtime_settings.expensive_rate_limit,
         window_seconds=runtime_settings.expensive_rate_window_seconds,

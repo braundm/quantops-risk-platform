@@ -1,6 +1,17 @@
 # QuantOps implementation progress
 
-Last updated: 2026-11-01
+Last updated: 2026-12-08
+
+## Optional OpenAI risk assistant - 2026-12-08
+
+Connected the existing bounded risk-brief workflow to an optional server-side
+OpenAI provider and an interactive Evidence page. The default-token demo cannot
+make paid requests. The server reports provider use and validates the output
+before returning it; timeouts and invalid output can fall back deterministically.
+
+Verification on Windows: 118 focused API/AI tests, 23 web unit tests, strict
+Python typing, web build, and the new desktop/mobile Playwright tests (2 passed).
+Live OpenAI billing, credentials, and output were not exercised.
 ## Native C++ Monte Carlo — 2026-11-01
 
 Implemented the owner-requested optional C++17 engine, native C ABI, CMake helper,
@@ -1573,3 +1584,14 @@ history cache reset and blocked metrics when prices precede the position snapsho
 build and ESLint passed; the existing >500 kB main-chunk advisory remains. Documentation check
 passed for 60 Markdown files. Repository security scanning plus tracked/untracked `scan_paths`
 found zero issues; `git diff --check` passed. No commit or publication was performed.
+
+## Tangwesta branding and hosted static preview - 2026-12-08
+
+Rebranded the web interface to Tangwesta using the current site's palette.
+Deployed the static build to the existing isolated preview subdomain.
+Verified over HTTPS that the standard login opens a browser-local synthetic
+account using the documented public credentials and that its risk dashboard
+shows the synthetic VaR and exposure. The production domain is unchanged and
+its web root was archived outside the public directory. The hosting panel
+offers Python 3.9 for Nginx Unit but the API requires Python 3.12 or newer.
+The static preview does not accept brokerage uploads or call the assistant.

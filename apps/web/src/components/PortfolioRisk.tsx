@@ -74,7 +74,7 @@ function download(name: string, payload: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function PortfolioRisk({ account }: { account: XtbAccount }) {
+export function PortfolioRisk({ account, onAssistantRisk }: { account: XtbAccount; onAssistantRisk?: (account: XtbAccount, result: RiskResult | null) => void }) {
   const [base, setBase] = useState(account.book.currency);
   const [histories, setHistories] = useState<RiskHistory[]>([]);
   const [start, setStart] = useState(new Date(Date.now() - 3 * 365 * 86400000).toISOString().slice(0, 10));
@@ -103,6 +103,12 @@ export function PortfolioRisk({ account }: { account: XtbAccount }) {
   const resultAnchor = useRef<HTMLElement | null>(null);
   const variantAnchor = useRef<HTMLElement | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    const liveInput = latest.current?.book === account.book && !example;
+    const observed = latest.current?.histories.every(history => history.origin !== "synthetic");
+    onAssistantRisk?.(account, liveInput && observed ? result : null);
+  }, [account, example, result, onAssistantRisk]);
+  useEffect(() => () => onAssistantRisk?.(account, null), [account, onAssistantRisk]);
   useEffect(() => {
     pending.current?.abort(); setResult(null); setExample(null); setVariant(null); setHistories([]);
     setBase(account.book.currency); setBenchmark(""); setEnd(yesterday()); setSection("summary"); setBusy(false); setError(""); setNotice("");

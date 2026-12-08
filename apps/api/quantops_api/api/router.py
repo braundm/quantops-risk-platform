@@ -520,7 +520,7 @@ async def get_unconfigured_model(model_id: str) -> None:
         Depends(require_expensive_capacity),
     ],
 )
-async def create_risk_brief(
+def create_risk_brief(
     portfolio_id: UUID,
     payload: RiskBriefCreateRequest,
     response: Response,
@@ -545,8 +545,15 @@ async def create_risk_brief(
     response_model=RiskBriefResponse,
     tags=["grounded AI"],
 )
-async def get_risk_brief(brief_id: UUID, service: AiService) -> RiskBriefResponse:
-    return risk_brief_response(service.get_risk_brief(brief_id))
+def get_risk_brief(brief_id: UUID, request: Request, service: AiService) -> RiskBriefResponse:
+    record = service.get_risk_brief(brief_id)
+    if record.external_provider_used:
+        require_demo_token(
+            request,
+            request.headers.get("X-QuantOps-Demo-Token"),
+            request.headers.get("X-Demo-Token"),
+        )
+    return risk_brief_response(record)
 
 
 @router.post(

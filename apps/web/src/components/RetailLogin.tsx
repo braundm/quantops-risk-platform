@@ -21,7 +21,7 @@ export function RetailLogin({ onLogin }: RetailLoginProps) {
     <div className="qo-gate">
       <a className="skip-link" href="#login-form">Przejdź do logowania</a>
       <div className="qo-gate-card">
-        <p className="qo-eyebrow">QUANTOPS · PRZESTRZEŃ OSOBISTA</p>
+        <p className="qo-eyebrow">TANGWESTA · PRZESTRZEŃ OSOBISTA</p>
         <h1>Zaloguj się lokalnie</h1>
         <p>
           Sesja pozostaje w tej przeglądarce. Nie ma konta serwerowego ani połączenia z brokerem.
